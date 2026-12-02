@@ -21,6 +21,7 @@ import type {
   ExtensionContext,
   ExtensionToolContext,
 } from "@earendil-works/pi-coding-agent";
+import { existsSync } from "node:fs";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -931,7 +932,23 @@ if (augmentedPath.changed && !(appTestMode && process.env.PI_APP_TEST_EXACT_PATH
   process.env.PATH = augmentedPath.path;
 }
 
-app.setName("pi");
+// Windows: without Git for Windows, use the Git (with Git Bash) bundled in resources/git.
+if (process.platform === "win32" && app.isPackaged) {
+  const installed = [process.env.ProgramFiles, process.env["ProgramFiles(x86)"]].some(
+    (base) => base && existsSync(path.join(base, "Git", "bin", "bash.exe")),
+  );
+  const bundled = path.join(process.resourcesPath, "git");
+  if (!installed && existsSync(path.join(bundled, "bin", "bash.exe"))) {
+    process.env.PATH = [
+      path.join(bundled, "cmd"),
+      path.join(bundled, "bin"),
+      path.join(bundled, "usr", "bin"),
+      process.env.PATH ?? "",
+    ].join(path.delimiter);
+  }
+}
+
+app.setName("Abrum pi");
 
 const configuredUserDataDir = process.env.PI_APP_USER_DATA_DIR?.trim() || app.getPath("userData");
 app.setPath("userData", configuredUserDataDir);

@@ -20,6 +20,16 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+      - name: Fetch portable Git for Windows
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download --repo git-for-windows/git --pattern 'PortableGit-*-64-bit.7z.exe' --dir gitdl
+          $archive = Get-ChildItem gitdl -Filter 'PortableGit-*-64-bit.7z.exe' | Select-Object -First 1
+          7z x $archive.FullName -oapps/desktop/build/git -y | Out-Null
+          Remove-Item -Recurse -Force apps/desktop/build/git/mingw64/share/doc, apps/desktop/build/git/usr/share/doc -ErrorAction SilentlyContinue
+          if (-not (Test-Path apps/desktop/build/git/bin/bash.exe)) { throw 'bash.exe missing' }
       - run: pnpm --dir apps/desktop run package:win
       - name: Collect installer
         shell: pwsh

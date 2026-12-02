@@ -87,6 +87,12 @@ deb:
 
 win:
   executableName: abrum-pi
+  # Portable Git for Windows with Git Bash, fetched by the release workflow (build/git).
+  extraResources:
+    - from: resources/icon.png
+      to: icon.png
+    - from: build/git
+      to: git
   # Keep icon/version metadata editing; signing is optional without credentials.
   signAndEditExecutable: true
   target:
