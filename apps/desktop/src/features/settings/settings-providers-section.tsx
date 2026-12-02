@@ -21,7 +21,13 @@ const COLLAPSED_AVAILABLE_COUNT = 8;
 /** Sign-in providers first, then API key providers, then the rest, each alphabetical. */
 function compareAvailableProviders(left: RuntimeProviderRecord, right: RuntimeProviderRecord) {
   const rank = (provider: RuntimeProviderRecord) =>
-    provider.oauthSupported ? 0 : provider.apiKeySetupSupported ? 1 : 2;
+    provider.id === "abrum"
+      ? -1
+      : provider.oauthSupported
+        ? 0
+        : provider.apiKeySetupSupported
+          ? 1
+          : 2;
   return rank(left) - rank(right) || left.name.localeCompare(right.name);
 }
 

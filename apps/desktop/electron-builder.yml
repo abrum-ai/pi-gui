@@ -1,5 +1,5 @@
-appId: com.pi-gui.desktop
-productName: pi-gui
+appId: ai.abrum.pi
+productName: Abrum pi
 copyright: Copyright 2026 Matthew Lam
 electronVersion: 37.10.3
 
@@ -86,7 +86,7 @@ deb:
     - libgbm1
 
 win:
-  executableName: pi-gui
+  executableName: abrum-pi
   # Keep icon/version metadata editing; signing is optional without credentials.
   signAndEditExecutable: true
   target:
@@ -98,6 +98,7 @@ win:
         - x64
 
 nsis:
+  oneClick: true
   artifactName: ${productName}-${version}-${arch}-setup.${ext}
 
 portable:
@@ -121,5 +122,5 @@ dmg:
 
 publish:
   provider: github
-  owner: minghinmatthewlam
+  owner: abrum-ai
   repo: pi-gui

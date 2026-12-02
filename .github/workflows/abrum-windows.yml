@@ -1,0 +1,39 @@
+name: Abrum Windows release
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --dir apps/desktop run package:win
+      - name: Collect installer
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          $setup = Get-ChildItem apps/desktop/release -Filter '*-setup.exe' | Select-Object -First 1
+          $portable = Get-ChildItem apps/desktop/release -Filter '*-portable.exe' | Select-Object -First 1
+          Copy-Item $setup.FullName out/Abrum-pi-Setup.exe
+          if ($portable) { Copy-Item $portable.FullName out/Abrum-pi-Portable.exe }
+          Get-ChildItem out | Get-FileHash -Algorithm SHA256 | Format-List
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          $tag = "abrum-${{ github.run_number }}"
+          gh release create $tag (Get-ChildItem out/*.exe | ForEach-Object FullName) --title "Abrum pi $tag" --notes "Abrum pi für Windows: Login mit Abrum, Modelle aus deinem Abrum-Konto." --latest

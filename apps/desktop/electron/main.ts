@@ -12,6 +12,7 @@ import {
   type MenuItemConstructorOptions,
   type MessageBoxOptions,
 } from "electron";
+import { createAbrumProviderExtension } from "./abrum-provider-extension";
 import { isValidHttpBaseUrl } from "@pi-gui/pi-sdk-driver";
 import { createRequire } from "node:module";
 import { randomUUID } from "node:crypto";
@@ -1026,6 +1027,12 @@ app
       },
       openUrl: openMcpSignInUrl,
       builtinExtensions: [
+        {
+          name: "pi-gui-abrum",
+          displayName: "Abrum",
+          description: "Sign in with Abrum and use its AI models",
+          factory: createAbrumProviderExtension(configuredUserDataDir),
+        },
         {
           name: "pi-gui-thread-orchestration",
           displayName: "Thread orchestration",
