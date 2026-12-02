@@ -5,6 +5,7 @@
  */
 import { en, type Messages } from "./messages/en";
 import { zhCN } from "./messages/zh-CN";
+import { de } from "./messages/de";
 
 export type { MessageKey, Messages } from "./messages/en";
 
@@ -47,6 +48,12 @@ export const LOCALES = [
     // Every Chinese tag lands on Simplified until a zh-Hant locale is registered
     // ahead of this one and claims the traditional script.
     matchesSystemTag: (languageTag) => languageTagParts(languageTag).primary === "zh",
+  },
+  {
+    id: "de",
+    label: "Deutsch",
+    messages: de,
+    matchesSystemTag: (languageTag) => languageTagParts(languageTag).primary === "de",
   },
 ] as const satisfies readonly LocaleDefinition[];
 

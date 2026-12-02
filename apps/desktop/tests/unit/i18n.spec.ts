@@ -129,7 +129,7 @@ test("the language follows the OS until the user picks one", () => {
     ["system", ["zh-CN", "en-US"], "zh-CN"],
     ["system", ["zh-Hans-CN"], "zh-CN"],
     ["system", ["en-US", "zh-CN"], "en"],
-    ["system", ["de-DE", "zh-TW"], "zh-CN"],
+    ["system", ["fr-FR", "zh-TW"], "zh-CN"],
     ["system", [], "en"],
     // A language we do not ship reads English. "xx" is reserved for no linguistic
     // content, so registering a real language never invalidates this case.
@@ -150,6 +150,7 @@ test("language tags split into primary, script and region subtags", () => {
   expect(languageTagParts("EN-us")).toEqual({ primary: "en", script: undefined, region: "us" });
   expect(matchSystemLocale("ZH-hant")).toBe("zh-CN");
   expect(matchSystemLocale("  en-GB  ")).toBe("en");
-  expect(matchSystemLocale("de-DE")).toBeUndefined();
+  expect(matchSystemLocale("fr-FR")).toBeUndefined();
+  expect(matchSystemLocale("de-DE")).toBe("de");
   expect(matchSystemLocale("")).toBeUndefined();
 });
