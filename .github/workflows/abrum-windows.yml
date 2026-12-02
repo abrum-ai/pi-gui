@@ -45,5 +45,6 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          $tag = "abrum-${{ github.run_number }}"
-          gh release create $tag (Get-ChildItem out/*.exe | ForEach-Object FullName) --title "Abrum pi $tag" --notes "Abrum pi für Windows: Login mit Abrum, Modelle aus deinem Abrum-Konto." --latest
+          $version = (Get-Content apps/desktop/package.json | ConvertFrom-Json).version
+          $tag = "v$version-abrum.${{ github.run_number }}"
+          gh release create $tag (Get-ChildItem out/*.exe | ForEach-Object FullName) --title "Abrum pi $version (Build ${{ github.run_number }})" --notes "Abrum pi für Windows: Login mit Abrum, Modelle aus deinem Abrum-Konto." --latest
